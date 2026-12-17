@@ -55,7 +55,7 @@ If your system provides Python 3.13 specifically as `python3.13`, use that name 
 
 ## Open the app
 
-Go to **http://127.0.0.1:5000/labs/1** and choose **Use Alice** when asked for a lab role. Use the left rail to choose a chapter and the instructions on the right to work through it.
+Go to **http://127.0.0.1:5000/labs** to see the chapter index. Choose a chapter, then **Use Alice** when asked for a lab role. Desktop puts the workspace in the middle and instructions on the right. On smaller screens, switch between **Workbench** and **Field Guide**. The left rail stays available and scrolls independently on short screens.
 
 `run.py` starts two local servers:
 
@@ -106,6 +106,8 @@ In each chapter, reproduce the behavior locally, inspect the highlighted source,
 
 Some in-app terminal examples use Windows paths. On macOS/Linux, replace `.venv\Scripts\python.exe` with `.venv/bin/python`.
 
+The last instruction step links onward to the next lab or back to the chapter index. This navigation saves your instruction position; it does not mark a security check as passed. Code previews remain read-only, with a copy control and highlighted edit targets.
+
 ## Run the checks
 
 Use your environment's Python executable. On Windows:
@@ -154,3 +156,5 @@ This does not revert your code, delete learner accounts, or clear saved progress
 - **A Python change seems ignored:** restart `run.py`. Debug/reload mode is deliberately disabled.
 
 See [the security design](docs/security-design.md) for defenses, lesson boundaries, and limitations. This is a local teaching project, not a production authentication service.
+
+See [the design notes](docs/design-notes.md) for the cyberpunk workbench's layout and accessibility decisions. Chakra Petch and IBM Plex Sans are self-hosted under their included SIL Open Font Licenses in `app/static/fonts/`; the browser does not contact a font CDN.

@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
-{% block title %}Workspace{% endblock %}
+{% block title %}Record access{% endblock %}
 {% block content %}
-<div class="workspace-heading"><h1>Workspace</h1><p>Lab role: <strong>{{ g.user['username']|capitalize }}</strong>. Follow the instructions on the right.</p></div>
-<section class="tool-panel" aria-labelledby="open-record-title"><h2 id="open-record-title">Open a record</h2><p>Request a record by its ID.</p><form class="record-form" action="{{ url_for('notes.open_record') }}" method="get"><label for="record-id">Record ID</label><div class="record-input-row"><input id="record-id" name="id" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="101" required><button class="button primary" type="submit">Open →</button></div></form></section>
-<section class="tool-panel" aria-labelledby="your-records-title"><h2 id="your-records-title">Your records</h2><div class="record-list">{% for note in notes %}<a class="record-link" href="{{ url_for('notes.detail', note_id=note['id']) }}"><span class="mono">#{{ note['id'] }}</span><span>Private record</span><span>Open →</span></a>{% else %}<p>No records for this account.</p>{% endfor %}</div></section>
-<section class="tool-panel"><h2>Fix the access check</h2><a class="button" href="{{ url_for('tutorial.code') }}?lesson=4">View query to fix →</a></section>
-<a class="back-link" href="{{ url_for('auth.login') }}">Switch lab role →</a>
+<div class="workspace-heading"><h1>Record access<span class="title-cursor" aria-hidden="true">_</span></h1><p>Act as <strong>{{ g.user.username|capitalize }}</strong>. Ask the server for a record. See where the permission check ends.</p></div>
+<section class="tool-panel" aria-labelledby="open-record-title"><div class="panel-heading"><h2 id="open-record-title">Open a record</h2><span class="mono">GET /records/:id</span></div><form class="record-form" action="{{ url_for('notes.open_record') }}" method="get"><label for="record-id">RECORD ID</label><div class="record-input-row"><div class="input-prefix"><span aria-hidden="true">#</span><input id="record-id" name="id" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="101" required></div><button class="button primary" type="submit">Open →</button></div></form></section>
+<section aria-labelledby="your-records-title"><div class="section-heading"><h2 id="your-records-title">{{ g.user.username|capitalize }}'s records</h2><span class="mono">{{ notes|length }} AVAILABLE</span></div><div class="record-list">{% for note in notes %}<a class="record-link" href="{{ url_for('notes.detail', note_id=note['id']) }}"><span class="mono">#{{ note['id'] }}</span><span>Private record</span><span>Open ↗</span></a>{% else %}<p class="empty-state">No records for this identity.</p>{% endfor %}</div></section>
+<a class="patch-link" href="{{ url_for('tutorial.code') }}?lesson=4"><span><strong>Inspect the access check</strong><small>app/notes.py · highlighted patch target</small></span><span aria-hidden="true">↗</span></a>
+<a class="back-link" href="{{ url_for('auth.login') }}">Switch lab role ↔</a>
 {% endblock %}

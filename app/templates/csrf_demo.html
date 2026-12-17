@@ -2,7 +2,7 @@
 {% block title %}The free gift trap{% endblock %}
 {% block content %}
 <div class="workspace-heading"><h1>The free gift trap</h1><p>You're waiting for a delivery. A free-gift page has other plans.</p></div>
-<section class="tool-panel"><h2>1. Your shop account</h2><p>Open Parcel as {{ g.user.username|capitalize }}. Save a delivery address using the shop's normal form.</p><a class="button primary" href="{{ shop_origin }}/shop/enter/{{ g.user.username }}" target="_blank" rel="noopener">Open demo shop ↗</a></section>
-<section class="tool-panel"><h2>2. The tempting offer</h2><p>Keep the shop signed in. Open the offer and claim the gift. Then check where your delivery is going.</p><a class="button" href="{{ lab_origin }}/labs/4/deal" target="_blank" rel="noopener">Visit the gift page ↗</a></section>
-<a class="back-link" href="{{ url_for('tutorial.chapter_code', chapter=4) }}?lesson=4">View the check to fix →</a>
+<div class="scenario-path"><section class="scenario-stop"><span class="mono">01</span><div><h2>Your shop account</h2><p>Open Parcel as {{ g.user.username|capitalize }}. Save a delivery address using the shop's normal form.</p><a class="button primary" href="{{ shop_origin }}/shop/enter/{{ g.user.username }}" target="_blank" rel="noopener">Open demo shop ↗</a></div></section>
+<section class="scenario-stop"><span class="mono">02</span><div><h2>The tempting offer</h2><p>Keep the shop signed in. Open the offer and claim the gift. Then check where your delivery is going.</p><a class="button magenta" href="{{ lab_origin }}/labs/4/deal" target="_blank" rel="noopener">Visit the gift page ↗</a></div></section></div>
+<a class="patch-link" href="{{ url_for('tutorial.chapter_code', chapter=4) }}?lesson=4"><span><strong>Inspect the form-token check</strong><small>app/practice.py · the request you didn't intend</small></span><span aria-hidden="true">↗</span></a>
 {% endblock %}

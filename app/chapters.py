@@ -73,7 +73,8 @@ def clear_board():
 @bp.get("/labs/3/preview/<int:message_id>")
 @login_required
 def preview(message_id):
+    from .preview_style import PREVIEW_STYLE
     message = get_db().execute("SELECT body FROM lab_messages WHERE id = ?", (message_id,)).fetchone()
     if message is None:
         abort(404)
-    return render_template("preview.html", message=message)
+    return render_template("preview.html", message=message, preview_style=PREVIEW_STYLE)

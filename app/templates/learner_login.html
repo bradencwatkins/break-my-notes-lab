@@ -1,12 +1,14 @@
 {% extends 'base.html' %}
-{% block title %}Learner account{% endblock %}
+{% block title %}{{ 'Create account' if creating else 'Learner sign-in' }}{% endblock %}
 {% block content %}
-<div class="workspace-heading"><h1>{{ 'Create learner account' if creating else 'Learner sign-in' }}</h1><p>Save your place across all six chapters. Alice and Bob are separate lab roles.</p></div>
+<div class="workspace-heading"><h1>{{ 'Make your progress yours.' if creating else 'Pick up where you left off.' }}</h1><p>{{ 'Create a local learner account to save your place across all six chapters.' if creating else 'Sign in to your learner account. Your saved chapter positions stay independent of Alice and Bob.' }}</p></div>
 <form class="login-form" method="post" action="{{ '/account/register' if creating else '/account/login' }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
-<label for="learner-username">USERNAME</label><input id="learner-username" name="username" autocomplete="username" minlength="3" maxlength="32" required value="{{ request.form.get('username', '') }}">
-<label for="learner-password">PASSWORD</label><input id="learner-password" name="password" type="password" autocomplete="{{ 'new-password' if creating else 'current-password' }}" {% if creating %}minlength="12"{% endif %} maxlength="128" required>
-{% if creating %}<p class="role-caption">Use a unique password of at least 12 characters.</p>{% endif %}
-<button class="button primary login-submit" type="submit">{{ 'Create account' if creating else 'Sign in' }} →</button></form>
-<div class="account-links">{% if creating %}<a href="/account/login">Already have an account?</a>{% else %}<a href="/account/register">Create an account</a>{% endif %}<a href="{{ url_for('auth.login') }}">Continue to lab roles →</a></div>
+<label for="learner-username">USERNAME</label><input id="learner-username" name="username" autocomplete="username" minlength="3" maxlength="32" {% if creating %}pattern="[a-zA-Z0-9_-]{3,32}" aria-describedby="username-help"{% endif %} required value="{{ request.form.get('username', '') }}" placeholder="Your learner name">
+{% if creating %}<p class="field-help" id="username-help">3–32 characters. Letters, numbers, underscore or hyphen.</p>{% endif %}
+<label for="learner-password">PASSWORD</label><div class="password-field"><input id="learner-password" name="password" type="password" autocomplete="{{ 'new-password' if creating else 'current-password' }}" {% if creating %}minlength="12" aria-describedby="password-help"{% endif %} maxlength="128" required><button class="password-toggle" type="button" data-password-toggle="learner-password" aria-pressed="false" aria-label="Show password">Show</button></div>
+{% if creating %}<p class="field-help" id="password-help">At least 12 characters. Use a password unique to this account.</p>{% endif %}
+<button class="button primary login-submit" type="submit">{{ 'Create learner account' if creating else 'Sign in' }} →</button></form>
+<div class="account-links">{% if creating %}<a href="/account/login">Already have an account?</a>{% else %}<a href="/account/register">Create an account</a>{% endif %}<a href="{{ url_for('chapter_index') }}">Explore as a guest ↗</a></div>
+<p class="role-caption">Local means local: your account and progress are stored on this server. No email, cloud account, or API key.</p>
 {% endblock %}

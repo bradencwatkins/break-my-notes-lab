@@ -3,41 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c14">
   <meta name="csrf-token" content="{{ csrf_token }}">
-  <meta name="description" content="Break My Notes: a local, hands-on web security field lab.">
-  <title>{% block title %}Break My Notes{% endblock %} / Field Lab</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323543D'/%3E%3Ctext x='5' y='24' fill='%23DBED8A' font-size='23' font-family='monospace'%3Eb.%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Six local security labs. Follow the request, find the bug, fix the boundary.">
+  <title>{% block title %}Break My Notes{% endblock %} / BMN</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/IBMPlexSans-Variable.ttf') }}" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script type="module" src="{{ url_for('static', filename='dist/ui.js') }}"></script>
   <script type="module" src="{{ url_for('static', filename='dist/workbook.js') }}"></script>
 </head>
-<body data-chapter="{{ chapter }}" data-learner="{{ 'true' if has_learner else 'false' }}" data-saved-step="{{ saved_step }}" data-account-page="{{ 'true' if request.blueprint == 'learners' else 'false' }}">
+<body data-chapter="{{ chapter }}" data-learner="{{ 'true' if has_learner else 'false' }}" data-saved-step="{{ saved_step }}" data-account-page="{{ 'true' if request.blueprint == 'learners' else 'false' }}" data-workbook="{{ 'true' if has_workbook else 'false' }}">
   <a class="skip-link" href="#workspace">Skip to workspace</a>
+  {% if has_workbook %}<a class="skip-link guide-skip" href="#workbook">Skip to instructions</a>{% endif %}
   <header class="masthead">
-    <a class="brand" href="{{ url_for('notes.index') }}" aria-label="Break My Notes home"><span class="brand-mark">b.</span><span>BREAK MY NOTES<span class="brand-sub">A SECURITY FIELD LAB</span></span></a>
-    <div class="environment"><span class="status-dot"></span> LOCAL INSTANCE <span class="environment-path">/ 127.0.0.1</span></div>
+    <a class="brand" href="{{ url_for('chapter_index') }}" aria-label="Break My Notes chapter index"><span class="brand-mark" aria-hidden="true">b<span>/</span>n</span><span class="brand-wordmark">BREAK MY NOTES<span class="brand-sub">SECURITY / FIELD LAB</span></span></a>
+    <div class="environment"><span class="status-dot" aria-hidden="true"></span>LOCAL ONLY<span class="environment-path">127.0.0.1</span></div>
     <div class="identity">
-      {% if g.user %}<a class="lab-role-label" href="{{ url_for('auth.login', chapter=chapter) }}">Lab: {{ g.user.username|capitalize }} ↔</a>{% endif %}
-      {% if g.learner %}<a class="learner-link" href="{{ url_for('learners.account') }}">{{ g.learner.username }} · Progress</a><form action="{{ url_for('learners.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button" type="submit">Sign out</button></form>
-      {% else %}<a class="learner-link" href="{{ url_for('learners.login') }}">Learner sign-in</a>{% endif %}
+      {% if g.user %}<a class="lab-role-label" href="{{ url_for('auth.login', chapter=chapter) }}" title="Change fictional lab role"><span>ROLE</span> {{ g.user.username|capitalize }} <span aria-hidden="true">↔</span></a>{% endif %}
+      {% if g.learner %}<a class="learner-link" href="{{ url_for('learners.account') }}" title="{{ g.learner.username }} — saved progress">{{ g.learner.username }}<span class="account-link-detail"> / Progress</span></a><form action="{{ url_for('learners.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="text-button" type="submit">Sign out</button></form>
+      {% else %}<a class="learner-link guest-link" href="{{ url_for('learners.login') }}">Save progress <span aria-hidden="true">↗</span></a>{% endif %}
     </div>
   </header>
-  <nav class="mobile-switch" aria-label="Workspace view"><button type="button" data-view="app" aria-pressed="true">01 / App</button><button type="button" data-view="workbook" aria-pressed="false">02 / Workbook</button></nav>
+  {% if has_workbook %}<nav class="mobile-switch" aria-label="Workspace view"><button type="button" data-view="app" aria-pressed="true" aria-controls="workspace">01 / Workbench</button><button type="button" data-view="workbook" aria-pressed="false" aria-controls="workbook">02 / Field guide</button></nav>{% endif %}
   <div class="shell">
     <nav class="lab-rail" aria-label="Labs">
-      <span class="rail-label">FIELD<br>GUIDE</span>
-      <a class="rail-item {{ 'active' if chapter == 1 else '' }}" href="{{ url_for('notes.index') }}" {% if chapter == 1 %}aria-current="page"{% endif %}><span>01</span>Access</a>
-      <a class="rail-item {{ 'active' if chapter == 2 else '' }}" href="{{ url_for('chapters.search') }}" {% if chapter == 2 %}aria-current="page"{% endif %}><span>02</span>Queries</a>
-      <a class="rail-item {{ 'active' if chapter == 3 else '' }}" href="{{ url_for('chapters.board') }}" {% if chapter == 3 %}aria-current="page"{% endif %}><span>03</span>Scripts</a>
-      <a class="rail-item {{ 'active' if chapter == 4 else '' }}" href="{{ url_for('practice.csrf_demo') }}" {% if chapter == 4 %}aria-current="page"{% endif %}><span>04</span>CSRF</a>
-      <a class="rail-item {{ 'active' if chapter == 5 else '' }}" href="{{ url_for('practice.session_demo') }}" {% if chapter == 5 %}aria-current="page"{% endif %}><span>05</span>Sessions</a>
-      <a class="rail-item {{ 'active' if chapter == 6 else '' }}" href="{{ url_for('practice.log_demo') }}" {% if chapter == 6 %}aria-current="page"{% endif %}><span>06</span>Integrity</a>
-      <a class="rail-about" href="{{ url_for('about') }}">ABOUT<br>THE LAB ↗</a>
+      <a class="rail-overview {{ 'selected' if is_chapter_index else '' }}" href="{{ url_for('chapter_index') }}" {% if is_chapter_index %}aria-current="page"{% endif %}><span class="rail-label">FIELD GUIDE</span><span class="rail-overview-title">Chapter index <span aria-hidden="true">↗</span></span><span class="rail-compact" aria-hidden="true">INDEX</span></a>
+      <div class="rail-chapters">{% for lab in course %}<a class="rail-item {{ 'active' if chapter == lab.number and has_workbook else '' }}" href="{{ lab.path }}" aria-label="Chapter {{ lab.number }}: {{ lab.title }}" {% if chapter == lab.number and has_workbook %}aria-current="page"{% endif %}>
+        <span class="rail-number">{{ '%02d'|format(lab.number) }}</span><span class="rail-copy"><span class="nav-name">{{ lab.title }}</span><span class="nav-description">{{ lab.topic }}</span></span><span class="nav-short" aria-hidden="true">{{ lab.short }}</span><span class="rail-tick" aria-hidden="true">↗</span>
+      </a>{% endfor %}</div>
+      <div class="rail-footer"><a href="{{ url_for('about') }}">About the lab <span aria-hidden="true">↗</span></a><a href="https://github.com/bradencwatkins/break-my-notes-lab" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a><span class="rail-version">BMN / LOCAL EDITION</span></div>
     </nav>
     <main id="workspace" class="workspace" tabindex="-1">
-      <div class="workspace-top"><span class="eyebrow">{{ 'LEARNER ACCOUNT' if request.blueprint == 'learners' else 'LAB WORKSPACE' }}</span><span class="mono muted">LOCAL / V.01</span></div>
-      {% block content %}{% endblock %}
+      <div class="workspace-top"><span class="eyebrow">{% if request.blueprint == 'learners' %}LEARNER / ACCOUNT{% elif is_chapter_index %}COURSE / OVERVIEW{% elif request.endpoint == 'about' %}ABOUT / BMN{% else %}EXERCISE / {{ '%02d'|format(chapter) }}{% endif %}</span><span class="workspace-context">{{ 'YOUR PROGRESS, YOUR PACE' if request.blueprint == 'learners' else 'OBSERVE / EXPLAIN / REPAIR' }}</span></div>
+      <div class="workspace-content">{% block content %}{% endblock %}</div>
     </main>
-    {% if request.blueprint != 'learners' %}{% include 'workbook.html' %}{% endif %}
+    {% if has_workbook %}{% include 'workbook.html' %}{% endif %}
   </div>
 </body>
 </html>

@@ -8,7 +8,7 @@ bp = Blueprint("notes", __name__)
 
 @bp.get("/")
 def home():
-    return redirect(url_for("notes.index"))
+    return redirect(url_for("chapter_index"))
 
 
 @bp.get("/workspace")

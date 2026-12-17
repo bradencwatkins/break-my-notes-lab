@@ -74,6 +74,7 @@ def create_app(test_config=None):
 
     @app.context_processor
     def template_context():
+        from .course import CHAPTERS
         if "csrf_token" not in session:
             session["csrf_token"] = secrets.token_hex(24)
         names = {1: "ACCESS CONTROL", 2: "SQL INJECTION", 3: "STORED XSS", 4: "CSRF TOKENS", 5: "SESSION EXPIRY", 6: "LOG INTEGRITY"}
@@ -81,7 +82,9 @@ def create_app(test_config=None):
         progress = learners.current_progress(chapter)
         return {"csrf_token": session["csrf_token"], "chapter": chapter,
                 "chapter_title": names[chapter], "saved_step": progress["step"] if progress else 0,
-                "has_learner": bool(getattr(g, "learner", None))}
+                "has_learner": bool(getattr(g, "learner", None)), "course": CHAPTERS,
+                "has_workbook": request.blueprint != "learners" and request.endpoint not in {"chapter_index", "about"},
+                "is_chapter_index": request.endpoint == "chapter_index"}
 
     @app.after_request
     def response_headers(response):
@@ -95,9 +98,11 @@ def create_app(test_config=None):
             "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         )
         if request.endpoint == "chapters.preview" and response.status_code == 200:
+            from .preview_style import PREVIEW_STYLE_HASH
             # Only the isolated child document executes the teaching payload.
             response.headers["Content-Security-Policy"] = (
                 "default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; "
+                f"style-src 'sha256-{PREVIEW_STYLE_HASH}'; "
                 "form-action 'none'; base-uri 'none'; frame-ancestors 'self'; sandbox allow-scripts"
             )
         if request.endpoint == "practice.gift_page":
@@ -128,6 +133,14 @@ def create_app(test_config=None):
     @app.get("/labs/1")
     def lab_one():
         return render_template("lab.html")
+
+    @app.get("/labs")
+    def chapter_index():
+        progress = {}
+        if g.learner is not None:
+            progress = {row["chapter"]: row for row in learners.get_learner_db().execute(
+                "SELECT chapter, step, furthest FROM learner_progress WHERE learner_id = ?", (g.learner["id"],))}
+        return render_template("index.html", progress=progress)
 
     @app.get("/about")
     def about():

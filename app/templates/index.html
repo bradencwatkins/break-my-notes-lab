@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Chapter index{% endblock %}
+{% block content %}
+<div class="index-intro"><div><h1>Find the fault.<br><span>Fix the boundary.</span></h1><p>Six local security labs. Follow a request, trigger a bug, and understand the code that stops it.</p></div><div class="index-count"><strong>06</strong>HANDS-ON CHAPTERS<br>ONE LOCAL WORKBENCH</div></div>
+<div class="catalog" aria-label="Choose a security chapter">{% for lab in course %}<a class="catalog-row" href="{{ lab.path }}"><span class="catalog-number">{{ '%02d'|format(lab.number) }}</span><div><h2>{{ lab.title }}</h2><p>{{ lab.description }}</p></div><span class="catalog-resume"><span data-guest-chapter="{{ lab.number }}" data-step-count="{{ lab.steps }}">{{ 'Resume / step ' ~ (progress[lab.number].step + 1) if lab.number in progress else 'Start lab' }}</span><span aria-hidden="true">↗</span></span></a>{% endfor %}</div>
+<p class="role-caption">Alice and Bob are lab identities. Your optional learner account saves your place separately. Everything runs on your computer.</p>
+{% endblock %}

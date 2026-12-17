@@ -67,12 +67,14 @@ function persistProgress(): void {
     try {
       localStorage.setItem(storageKey, String(currentStep));
       status.textContent = "Guest progress saved in this browser.";
-    } catch { status.textContent = "Browser storage unavailable. Sign in to save progress."; }
+      status.dataset.saveState = "guest";
+    } catch { status.textContent = "Browser storage unavailable. Sign in to save progress."; status.dataset.saveState = "error"; }
     return;
   }
   const stepToSave = currentStep;
   const version = ++saveVersion;
   status.textContent = "Saving to your learner account…";
+  status.dataset.saveState = "saving";
   progressQueue = progressQueue.then(async () => {
     const token = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? "";
     const response = await fetch("/api/progress", {
@@ -81,9 +83,9 @@ function persistProgress(): void {
       body: JSON.stringify({chapter: Number(chapter), step: stepToSave})
     });
     if (!response.ok) throw new Error(response.status === 401 ? "Sign in again to save progress." : "Progress wasn't saved. Try again.");
-    if (version === saveVersion) status.textContent = "Progress saved to your learner account.";
+    if (version === saveVersion) { status.textContent = "Progress saved to your learner account."; status.dataset.saveState = "saved"; }
   }).catch((error: unknown) => {
-    if (version === saveVersion) status.textContent = error instanceof Error ? error.message : "Progress wasn't saved. Try again.";
+    if (version === saveVersion) { status.textContent = error instanceof Error ? error.message : "Progress wasn't saved. Try again."; status.dataset.saveState = "error"; }
   });
 }
 
@@ -104,7 +106,9 @@ function render(): void {
   });
   el<HTMLDetailsElement>("hint-box").open = false;
   el<HTMLButtonElement>("previous-step").disabled = currentStep === 0;
-  el<HTMLButtonElement>("next-step").disabled = currentStep === steps.length - 1;
+  const nextButton = el<HTMLButtonElement>("next-step");
+  nextButton.disabled = false;
+  nextButton.textContent = currentStep === steps.length - 1 ? (Number(chapter) < 6 ? "Next lab →" : "Chapter index →") : "Next step →";
   document.querySelectorAll<HTMLElement>("[data-segment]").forEach((segment, i) => {
     segment.classList.toggle("current", i === currentStep);
     segment.classList.toggle("visited", i < currentStep);
@@ -123,28 +127,48 @@ function render(): void {
 function changeStep(index: number): void {
   if (index < 0 || index >= steps.length) return;
   currentStep = index;
+  const pageUrl = new URL(window.location.href);
+  if (pageUrl.searchParams.has("lesson")) {
+    pageUrl.searchParams.delete("lesson");
+    window.history.replaceState(null, "", pageUrl.pathname + pageUrl.search + pageUrl.hash);
+  }
   el("step-menu").hidden = true;
   el("step-menu-toggle").setAttribute("aria-expanded", "false");
   render();
+  const readingPanel = document.querySelector<HTMLElement>(".lesson-body");
+  if (readingPanel) readingPanel.scrollTop = 0;
   persistProgress();
   const heading = el("step-title");
   heading.tabIndex = -1;
   heading.focus({preventScroll: true});
 }
 el("previous-step").addEventListener("click", () => changeStep(currentStep - 1));
-el("next-step").addEventListener("click", () => changeStep(currentStep + 1));
+el("next-step").addEventListener("click", async () => {
+  if (currentStep < steps.length - 1) { changeStep(currentStep + 1); return; }
+  const button = el<HTMLButtonElement>("next-step");
+  button.disabled = true;
+  button.textContent = "Opening…";
+  await progressQueue;
+  window.location.assign(Number(chapter) < 6 ? `/labs/${Number(chapter) + 1}` : "/labs");
+});
 el("step-menu-toggle").addEventListener("click", () => {
   const menu = el("step-menu");
   menu.hidden = !menu.hidden;
   el("step-menu-toggle").setAttribute("aria-expanded", String(!menu.hidden));
 });
-document.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(button => {
-  button.addEventListener("click", () => {
-    const view = button.dataset.view;
-    if (view !== "app" && view !== "workbook") return;
-    document.body.dataset.mobileView = view;
-    document.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-  });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !el("step-menu").hidden) {
+    el("step-menu").hidden = true;
+    el("step-menu-toggle").setAttribute("aria-expanded", "false");
+    el("step-menu-toggle").focus();
+  }
+});
+document.addEventListener("click", event => {
+  const target = event.target;
+  if (target instanceof Node && !el("step-menu").contains(target) && !el("step-menu-toggle").contains(target)) {
+    el("step-menu").hidden = true;
+    el("step-menu-toggle").setAttribute("aria-expanded", "false");
+  }
 });
 render();
 if (/^\/(workspace|records|labs)(\/|$)/.test(window.location.pathname)) persistProgress();

@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Your progress{% endblock %}
 {% block content %}
-<div class="workspace-heading"><h1>Your progress</h1><p>Saved for {{ g.learner.username }} on this local server. Lab roles can change independently.</p></div>
-<section class="tool-panel"><h2>Resume a chapter</h2><div class="record-list">{% for number, name in [(1,'Access control'),(2,'SQL injection'),(3,'Stored XSS'),(4,'CSRF tokens'),(5,'Session expiry'),(6,'Log integrity')] %}<a class="record-link" href="{{ url_for('notes.index') if number == 1 else '/labs/' ~ number }}"><span class="mono">0{{ number }}</span><span>{{ name }}</span><span>{{ 'Step ' ~ (progress[number].step + 1) if number in progress else 'Start' }} →</span></a>{% endfor %}</div></section>
-<p class="role-caption">Saved steps track where you are. Security fixes are verified by the chapter checks.</p>
+<div class="workspace-heading"><h1>Your place in the field guide.</h1><p>Saved for <strong>{{ g.learner.username }}</strong>. Resume a chapter, change lab identities, and keep your progress.</p></div>
+<div class="catalog" aria-label="Saved chapter positions">{% for lab in course %}<a class="catalog-row" href="{{ lab.path }}"><span class="catalog-number">{{ '%02d'|format(lab.number) }}</span><div><h2>{{ lab.title }}</h2><p>{{ lab.topic }}</p><progress class="account-progress" value="{{ progress[lab.number].furthest + 1 if lab.number in progress else 0 }}" max="{{ lab.steps }}" aria-label="Furthest instruction position in {{ lab.title }}"></progress></div><span class="catalog-resume"><span>{{ 'Step ' ~ (progress[lab.number].step + 1) ~ ' / ' ~ lab.steps if lab.number in progress else 'Not started' }}</span><span aria-hidden="true">↗</span></span></a>{% endfor %}</div>
+<p class="role-caption">These are saved instruction positions, not security grades. Run a chapter's checks to verify its repair.</p>
 {% endblock %}

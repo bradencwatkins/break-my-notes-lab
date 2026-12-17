@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% block title %}Choose a lab role{% endblock %}
 {% block content %}
-<div class="workspace-heading"><h1>Choose a lab role</h1><p>Alice and Bob are fictional users for the exercises.</p></div>
-<section class="tool-panel"><div class="board-actions">{% for role in ['alice', 'bob'] %}<form method="post" action="{{ url_for('auth.select_role') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="chapter" value="{{ chapter }}"><button class="button {{ 'primary' if role == 'alice' else '' }}" name="role" value="{{ role }}">Use {{ role|capitalize }} →</button></form>{% endfor %}</div></section>
-<p class="role-caption">Switching roles does not change your learner account.{% if not has_learner %} <a href="{{ url_for('learners.login') }}">Sign in to save progress</a>, or continue as a guest.{% endif %}</p>
+<div class="workspace-heading"><h1>Choose your lab identity.</h1><p>Two fictional users. Different private records. Pick a role to enter Chapter {{ '%02d'|format(chapter) }}.</p></div>
+<div class="role-options">{% for role in ['alice', 'bob'] %}<form method="post" action="{{ url_for('auth.select_role') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="chapter" value="{{ chapter }}"><button class="role-option role-{{ role }}" name="role" value="{{ role }}"><span class="role-monogram" aria-hidden="true">{{ role[0]|upper }}</span><span><strong>Use {{ role|capitalize }}</strong><small>{{ 'Records 101 / 103' if role == 'alice' else 'Record 102' }} · fictional identity</small></span><span aria-hidden="true">↗</span></button></form>{% endfor %}</div>
+<p class="role-caption">No password needed. Lab identities are separate from your learner account.{% if not has_learner %} <a href="{{ url_for('learners.login') }}">Sign in to save progress</a>, or continue as a guest.{% endif %}</p>
+<a class="back-link" href="{{ url_for('chapter_index') }}">← Chapter index</a>
 {% endblock %}

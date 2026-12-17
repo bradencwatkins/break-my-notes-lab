@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Message preview</title></head><body>
+<html lang="en"><head><meta charset="utf-8"><title>Message preview</title><style>{{ preview_style }}</style></head><body>
 <p id="demo-status">No script ran.</p>
-<div>{{ message['body']|safe }}</div>
+<div id="content">{{ message['body']|safe }}</div>
 </body></html>

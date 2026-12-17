@@ -3,6 +3,6 @@
 {% block content %}
 <div class="workspace-heading"><h1>Check session age</h1><p>These signed demo sessions should expire after 60 seconds.</p></div>
 <section class="tool-panel"><div class="board-actions"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button primary" name="action" value="fresh">Issue fresh session</button></form><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button" name="action" value="expired">Issue 1-hour-old session</button></form></div>
-{% if result %}<p class="practice-result" role="status">Demo session: <strong>{{ 'Accepted' if result.accepted else 'Rejected' }}</strong>{% if result.age is not none %} · {{ result.age }} seconds old{% endif %}</p>{% endif %}</section>
-<a class="button" href="{{ url_for('tutorial.chapter_code', chapter=5) }}?lesson=4">View check to fix →</a>
+{% if result %}<p class="practice-result" role="status">Demo session: <strong>{{ 'Accepted' if result.accepted else 'Rejected' }}</strong>{% if result.age is not none %} · {{ result.age }} seconds old{% endif %}</p>{% else %}<p class="empty-state">No demo session issued yet. Start with a fresh one.</p>{% endif %}</section>
+<a class="patch-link" href="{{ url_for('tutorial.chapter_code', chapter=5) }}?lesson=4"><span><strong>Inspect the expiry rule</strong><small>app/practice.py · signature validity isn't session freshness</small></span><span aria-hidden="true">↗</span></a>
 {% endblock %}

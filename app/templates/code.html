@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
 {% block title %}Code to fix{% endblock %}
 {% block content %}
-<div class="workspace-heading"><h1>{{ code_heading }}</h1></div>
+<div class="workspace-heading"><h1>{{ code_heading }}</h1><p>Read-only source. The highlighted parts are your patch target.</p></div>
 <section class="code-tutorial" aria-labelledby="code-file-title">
-  <div class="code-file-header"><h2 id="code-file-title">{{ code_file }}</h2></div>
-  <div class="source-code" tabindex="0" role="region" aria-label="Code to fix with highlighted changes and line numbers">{% for line in lines %}<div class="source-line"><span class="line-number" aria-hidden="true">{{ line.number }}</span><code>{% for part in line.parts %}{% if part.change %}<mark class="code-change" title="Edit this part">{{ part.text }}</mark>{% else %}{{ part.text }}{% endif %}{% endfor %}</code></div>{% endfor %}</div>
+  <div class="code-file-header"><h2 id="code-file-title">{{ code_file }}</h2><button class="text-button code-copy" type="button" data-copy-code="source-snippet">Copy code</button></div>
+  <div id="source-snippet" class="source-code" tabindex="0" role="region" aria-label="Code to fix with highlighted changes and line numbers">{% for line in lines %}<div class="source-line"><span class="line-number" aria-hidden="true">{{ line.number }}</span><code>{% for part in line.parts %}{% if part.change %}<mark class="code-change" title="Edit this part">{{ part.text }}</mark>{% else %}{{ part.text }}{% endif %}{% endfor %}</code></div>{% endfor %}</div>
+  <span id="copy-status" class="sr-only" role="status"></span>
   <p class="source-caption">{{ code_instruction }} Edit in VS Code and restart Python.</p>
 </section>
 <details class="fix-explanation">

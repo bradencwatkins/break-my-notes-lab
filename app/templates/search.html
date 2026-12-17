@@ -2,7 +2,7 @@
 {% block title %}SQL injection{% endblock %}
 {% block content %}
 <div class="workspace-heading"><h1>Search records</h1><p>Search the titles of your fictional records.</p></div>
-<section class="tool-panel"><form method="get" action="{{ url_for('chapters.search') }}"><label for="search-term">Search title</label><div class="record-input-row"><input id="search-term" name="q" value="{{ term }}" maxlength="200" placeholder="plan"><button class="button primary">Search →</button></div></form></section>
+<section class="tool-panel"><form method="get" action="{{ url_for('chapters.search') }}"><label for="search-term">SEARCH TITLE</label><div class="record-input-row"><input id="search-term" name="q" value="{{ term }}" maxlength="200" placeholder="Try: plan"><button class="button primary">Search →</button></div></form></section>
 {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% else %}<section class="tool-panel"><h2>Results · {{ rows|length }}</h2>{% for row in rows %}<div class="search-result"><span class="mono">#{{ row['id'] }}</span><strong>{{ row['title'] }}</strong><p>{{ row['body'] }}</p></div>{% else %}<p>No matching records.</p>{% endfor %}</section>{% endif %}
-<a class="button" href="{{ url_for('tutorial.chapter_code', chapter=2) }}?lesson=4">View query to fix →</a>
+<a class="patch-link" href="{{ url_for('tutorial.chapter_code', chapter=2) }}?lesson=4"><span><strong>Inspect the search query</strong><small>app/chapters.py · code vs. data</small></span><span aria-hidden="true">↗</span></a>
 {% endblock %}
