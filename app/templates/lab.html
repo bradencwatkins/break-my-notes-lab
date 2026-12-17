@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Lab 1{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Lab 1: Access control</h1><p>Use the workspace to request records. Follow the steps on the right.</p></div>
+<section class="tool-panel"><h2>Get started</h2><p>Choose the Alice lab role, open a record, then investigate what happens when you change its ID.</p><a class="button primary" href="{{ url_for('notes.index') }}">Open workspace →</a></section>
+{% endblock %}

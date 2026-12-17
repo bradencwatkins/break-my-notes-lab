@@ -1,0 +1,9 @@
+<aside class="workbook" aria-label="Lab {{ chapter }} instructions">
+  <div class="workbook-mast"><span class="eyebrow">WORKBOOK / LAB 0{{ chapter }}</span><span class="mono">{{ chapter_title }}</span></div>
+  <div class="workbook-progress"><div class="progress-label"><span id="step-label">STEP 01</span><button type="button" class="text-button" id="step-menu-toggle" aria-expanded="false" aria-controls="step-menu">All steps ↓</button></div><div class="progress-segments" aria-label="Lesson position">{% for n in range(7 if chapter == 1 else 5) %}<span data-segment="{{ n }}"></span>{% endfor %}</div></div>
+  <nav id="step-menu" class="step-menu" aria-label="Steps" hidden></nav>
+  <section class="lesson-body" aria-labelledby="step-title"><span class="step-kind" id="step-kind">01 / START</span><h3 id="step-title">{{ chapter_title|title }}</h3><div id="step-content"><p>Enable JavaScript for step navigation, or follow <code>labs/lab{{ chapter }}.md</code>.</p></div>
+    <details id="hint-box" class="hint-box"><summary>Show hints <span>+</span></summary><div id="hint-content"></div></details>
+  </section>
+  <div class="workbook-bottom"><div class="step-navigation"><button id="previous-step" class="button small" type="button" disabled>← Back</button><button id="next-step" class="button primary small" type="button">Next step →</button></div><p id="progress-status" class="manual-progress" role="status">{{ 'Progress saved to your learner account.' if has_learner else 'Guest progress stays in this browser.' }}</p><p class="manual-progress">Moving between steps does not run security checks.</p></div>
+</aside>

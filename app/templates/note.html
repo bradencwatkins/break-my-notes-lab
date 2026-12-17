@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Record {{ note['id'] }}{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Record #{{ note['id'] }}</h1><p>Requested as <strong>{{ g.user['username']|capitalize }}</strong>.</p></div>
+<section class="tool-panel"><div class="record-response-meta"><span class="eyebrow">RESPONSE BODY</span><code>GET {{ request.path }}</code></div><div class="record-body">{{ note['body'] }}</div></section>
+<a class="button" href="{{ url_for('notes.index') }}">← Back to workspace</a>
+{% endblock %}

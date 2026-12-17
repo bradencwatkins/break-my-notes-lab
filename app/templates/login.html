@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Choose a lab role{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Choose a lab role</h1><p>Alice and Bob are fictional users for the exercises.</p></div>
+<section class="tool-panel"><div class="board-actions">{% for role in ['alice', 'bob'] %}<form method="post" action="{{ url_for('auth.select_role') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="chapter" value="{{ chapter }}"><button class="button {{ 'primary' if role == 'alice' else '' }}" name="role" value="{{ role }}">Use {{ role|capitalize }} →</button></form>{% endfor %}</div></section>
+<p class="role-caption">Switching roles does not change your learner account.{% if not has_learner %} <a href="{{ url_for('learners.login') }}">Sign in to save progress</a>, or continue as a guest.{% endif %}</p>
+{% endblock %}

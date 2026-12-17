@@ -1,0 +1,12 @@
+{
+  "name": "break-my-notes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local web-security field lab",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Your progress{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Your progress</h1><p>Saved for {{ g.learner.username }} on this local server. Lab roles can change independently.</p></div>
+<section class="tool-panel"><h2>Resume a chapter</h2><div class="record-list">{% for number, name in [(1,'Access control'),(2,'SQL injection'),(3,'Stored XSS'),(4,'CSRF tokens'),(5,'Session expiry'),(6,'Log integrity')] %}<a class="record-link" href="{{ url_for('notes.index') if number == 1 else '/labs/' ~ number }}"><span class="mono">0{{ number }}</span><span>{{ name }}</span><span>{{ 'Step ' ~ (progress[number].step + 1) if number in progress else 'Start' }} →</span></a>{% endfor %}</div></section>
+<p class="role-caption">Saved steps track where you are. Security fixes are verified by the chapter checks.</p>
+{% endblock %}

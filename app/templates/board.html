@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Stored XSS{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Shared messages</h1><p>Post a message, then inspect its preview.</p></div>
+<section class="tool-panel"><form method="post" action="{{ url_for('chapters.board') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label for="message-body">Message</label><textarea id="message-body" name="body" rows="3" maxlength="1000" required placeholder="Hello, Bob."></textarea><button class="button primary" type="submit">Post message →</button></form></section>
+{% for message in messages %}<section class="tool-panel message-preview"><span class="eyebrow">{{ message['username'] }} / MESSAGE {{ message['id'] }}</span><iframe title="Message {{ message['id'] }} sandboxed preview" sandbox="allow-scripts" referrerpolicy="no-referrer" src="{{ url_for('chapters.preview', message_id=message['id']) }}"></iframe></section>{% endfor %}
+<div class="board-actions"><a class="button" href="{{ url_for('tutorial.chapter_code', chapter=3) }}?lesson=4">View line to fix →</a><form method="post" action="{{ url_for('chapters.clear_board') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button" type="submit">Clear my messages</button></form></div>
+{% endblock %}

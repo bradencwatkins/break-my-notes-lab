@@ -1,0 +1,10 @@
+.venv/
+.tmp/
+node_modules/
+instance/
+__pycache__/
+*.py[cod]
+.env
+app/static/dist/
+evidence/*.png
+evidence/*.txt

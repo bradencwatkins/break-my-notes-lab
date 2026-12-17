@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Learner account{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>{{ 'Create learner account' if creating else 'Learner sign-in' }}</h1><p>Save your place across all six chapters. Alice and Bob are separate lab roles.</p></div>
+<form class="login-form" method="post" action="{{ '/account/register' if creating else '/account/login' }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+{% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+<label for="learner-username">USERNAME</label><input id="learner-username" name="username" autocomplete="username" minlength="3" maxlength="32" required value="{{ request.form.get('username', '') }}">
+<label for="learner-password">PASSWORD</label><input id="learner-password" name="password" type="password" autocomplete="{{ 'new-password' if creating else 'current-password' }}" {% if creating %}minlength="12"{% endif %} maxlength="128" required>
+{% if creating %}<p class="role-caption">Use a unique password of at least 12 characters.</p>{% endif %}
+<button class="button primary login-submit" type="submit">{{ 'Create account' if creating else 'Sign in' }} →</button></form>
+<div class="account-links">{% if creating %}<a href="/account/login">Already have an account?</a>{% else %}<a href="/account/register">Create an account</a>{% endif %}<a href="{{ url_for('auth.login') }}">Continue to lab roles →</a></div>
+{% endblock %}

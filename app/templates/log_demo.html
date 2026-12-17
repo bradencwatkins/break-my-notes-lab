@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Log integrity{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Check a signed log</h1><p>Detect edits made after a fictional event was signed.</p></div>
+<section class="tool-panel"><div class="board-actions"><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button primary" name="action" value="create">Create signed log</button></form><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button" name="action" value="tamper" {% if not log %}disabled{% endif %}>Tamper with amount</button></form></div>
+{% if log %}<pre class="practice-json">{{ log.body }}</pre><p class="practice-result" role="status">Integrity check: <strong>{{ 'Accepted' if accepted else 'Rejected' }}</strong></p>{% endif %}</section>
+<a class="button" href="{{ url_for('tutorial.chapter_code', chapter=6) }}?lesson=4">View check to fix →</a>
+{% endblock %}

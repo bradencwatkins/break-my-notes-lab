@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Workspace{% endblock %}
+{% block content %}
+<div class="workspace-heading"><h1>Workspace</h1><p>Lab role: <strong>{{ g.user['username']|capitalize }}</strong>. Follow the instructions on the right.</p></div>
+<section class="tool-panel" aria-labelledby="open-record-title"><h2 id="open-record-title">Open a record</h2><p>Request a record by its ID.</p><form class="record-form" action="{{ url_for('notes.open_record') }}" method="get"><label for="record-id">Record ID</label><div class="record-input-row"><input id="record-id" name="id" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" placeholder="101" required><button class="button primary" type="submit">Open →</button></div></form></section>
+<section class="tool-panel" aria-labelledby="your-records-title"><h2 id="your-records-title">Your records</h2><div class="record-list">{% for note in notes %}<a class="record-link" href="{{ url_for('notes.detail', note_id=note['id']) }}"><span class="mono">#{{ note['id'] }}</span><span>Private record</span><span>Open →</span></a>{% else %}<p>No records for this account.</p>{% endfor %}</div></section>
+<section class="tool-panel"><h2>Fix the access check</h2><a class="button" href="{{ url_for('tutorial.code') }}?lesson=4">View query to fix →</a></section>
+<a class="back-link" href="{{ url_for('auth.login') }}">Switch lab role →</a>
+{% endblock %}

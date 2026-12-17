@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}About this field lab{% endblock %}
+{% block content %}<div class="workspace-heading"><h1>About the lab</h1><p>A local workspace for learning access control.</p></div><section class="tool-panel"><h2>Lab 1</h2><p>The record handler deliberately omits an ownership check. Use the fictional accounts on your own computer, follow the instructions, and repair the check.</p><p>The frontend uses TypeScript. The backend uses Python, Flask, and SQLite. The app calls no external services.</p><a class="button primary" href="{{ url_for('lab_one') }}">Open lab →</a></section>{% endblock %}
